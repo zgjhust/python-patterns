@@ -12,8 +12,6 @@ Django Signals: https://docs.djangoproject.com/en/2.1/topics/signals/
 Flask Signals: http://flask.pocoo.org/docs/1.0/signals/
 """
 
-from __future__ import print_function
-
 
 class Subject(object):
     def __init__(self):

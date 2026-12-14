@@ -31,6 +31,8 @@ https://sourcemaking.com/design_patterns/object_pool
 Stores a set of initialized objects kept ready to use.
 """
 
+import queue
+
 
 class ObjectPool(object):
     def __init__(self, queue, auto_get=False):
@@ -54,11 +56,6 @@ class ObjectPool(object):
 
 
 def main():
-    try:
-        import queue
-    except ImportError:  # python 2.x compatibility
-        import Queue as queue
-
     def test_object(queue):
         pool = ObjectPool(queue, True)
         print('Inside func: {}'.format(pool.item))

@@ -1,12 +1,9 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 import unittest
-from patterns.behavioral.publish_subscribe import Provider, Publisher, Subscriber
+from unittest.mock import call, patch
 
-try:
-    from unittest.mock import patch, call
-except ImportError:
-    from mock import patch, call
+from patterns.behavioral.publish_subscribe import Provider, Publisher, Subscriber
 
 
 class TestProvider(unittest.TestCase):

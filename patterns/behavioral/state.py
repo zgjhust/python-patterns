@@ -11,8 +11,6 @@ Implements state as a derived class of the state pattern interface.
 Implements state transitions by invoking methods from the pattern's superclass.
 """
 
-from __future__ import print_function
-
 
 class State(object):
 
