@@ -31,8 +31,6 @@ http://python-3-patterns-idioms-test.readthedocs.io/en/latest/ChangeInterface.ht
 Provides a simpler unified interface to a complex system.
 """
 
-from __future__ import print_function
-
 
 # Complex computer parts
 class CPU(object):

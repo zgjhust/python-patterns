@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patterns"
+version = "0.1.0"
+description = "A collection of design patterns and idioms in Python."
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+include = ["patterns*"]
+
+[tool.pytest.ini_options]
+doctest_optionflags = ["ELLIPSIS"]
+filterwarnings = [
+    # ignore TestRunner class from facade example
+    "ignore:.*test class 'TestRunner'.*:Warning",
+]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = [".venv*"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F"]
+ignore = ["E266", "E731"]

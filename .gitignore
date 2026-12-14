@@ -1,5 +1,12 @@
-__pycache__
-*.pyc
-.idea
+__pycache__/
+*.py[cod]
+.idea/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
 *.egg-info/
-.tox/

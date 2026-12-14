@@ -9,8 +9,6 @@ Implementation of the iterator pattern with a generator
 Traverses a container and accesses the container's elements.
 """
 
-from __future__ import print_function
-
 
 def count_to(count):
     """Counts by word numbers, up to a maximum of five"""

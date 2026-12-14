@@ -1,10 +1,5 @@
-try:
-    from contextlib import redirect_stdout
-except:
-    pass
-
 import io
-import sys
+from contextlib import redirect_stdout
 
 import pytest
 
@@ -32,8 +27,6 @@ from patterns.behavioral.visitor import main as visitor_main
 from patterns.behavioral.visitor import OUTPUT as visitor_output
 
 
-@pytest.mark.skipif(sys.version_info < (3,4),
-                    reason="requires python3.4 or higher")
 @pytest.mark.parametrize("main,output", [
     (catalog_main, catalog_output),
     (chaining_method_main, chaining_method_output),

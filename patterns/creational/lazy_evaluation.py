@@ -22,7 +22,6 @@ https://github.com/pallets/werkzeug/blob/5a2bf35441006d832ab1ed5a31963cbc366c99a
 Delays the eval of an expr until its value is needed and avoids repeated evals.
 """
 
-from __future__ import print_function
 import functools
 
 
