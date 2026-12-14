@@ -32,6 +32,10 @@ https://sourcemaking.com/design_patterns/builder
 
 *TL;DR80
 Decouples the creation of a complex object and its representation.
+
+*Examples in Python ecosystem:
+- SQLAlchemy Core select(): https://docs.sqlalchemy.org/en/20/core/selectable.html
+- Django QuerySets (chained query building): https://docs.djangoproject.com/en/stable/ref/models/querysets/
 """
 
 
@@ -95,7 +99,7 @@ def construct_building(cls):
 
 
 # Client
-if __name__ == "__main__":
+def main():
     house = House()
     print(house)
     flat = Flat()
@@ -105,7 +109,13 @@ if __name__ == "__main__":
     complex_house = construct_building(ComplexHouse)
     print(complex_house)
 
-### OUTPUT ###
-# Floor: One | Size: Big
-# Floor: More than One | Size: Small
-# Floor: One | Size: Big and fancy
+
+if __name__ == "__main__":
+    main()
+
+
+OUTPUT = """
+Floor: One | Size: Big
+Floor: More than One | Size: Small
+Floor: One | Size: Big and fancy
+"""  # noqa

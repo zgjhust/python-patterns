@@ -1,7 +1,22 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-""
+"""
+Graph search algorithms (non-Gang-of-Four pattern).
+
+A GraphSearch object wraps an adjacency-list graph and provides depth-first
+search helpers to find a path, all simple paths, or the shortest path between
+two nodes. This is an algorithmic idiom rather than a classic design pattern.
+
+*References:
+https://www.python.org/doc/essays/graphs/
+
+*TL;DR80
+Graph traversal algorithms: find a path, all paths, or the shortest path.
+
+*Examples in Python ecosystem:
+- NetworkX shortest path algorithms: https://networkx.org/documentation/stable/reference/algorithms/shortest_paths.html
+"""
 
 
 class GraphSearch:
@@ -52,18 +67,24 @@ class GraphSearch:
         return shortest
 
 
-# example of graph usage
-graph = {'A': ['B', 'C'], 'B': ['C', 'D'], 'C': ['D'], 'D': ['C'], 'E': ['F'], 'F': ['C']}
+def main():
+    # example of graph usage
+    graph = {'A': ['B', 'C'], 'B': ['C', 'D'], 'C': ['D'], 'D': ['C'], 'E': ['F'], 'F': ['C']}
 
-# initialization of new graph search object
-graph1 = GraphSearch(graph)
+    # initialization of new graph search object
+    graph1 = GraphSearch(graph)
+
+    print(graph1.find_path('A', 'D'))
+    print(graph1.find_all_path('A', 'D'))
+    print(graph1.find_shortest_path('A', 'D'))
 
 
-print(graph1.find_path('A', 'D'))
-print(graph1.find_all_path('A', 'D'))
-print(graph1.find_shortest_path('A', 'D'))
+if __name__ == '__main__':
+    main()
 
-### OUTPUT ###
-# ['A', 'B', 'C', 'D']
-# [['A', 'B', 'C', 'D'], ['A', 'B', 'D'], ['A', 'C', 'D']]
-# ['A', 'B', 'D']
+
+OUTPUT = """
+['A', 'B', 'C', 'D']
+[['A', 'B', 'C', 'D'], ['A', 'B', 'D'], ['A', 'C', 'D']]
+['A', 'B', 'D']
+"""  # noqa

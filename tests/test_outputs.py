@@ -1,50 +1,54 @@
+import importlib
 import io
 from contextlib import redirect_stdout
 
 import pytest
 
-from patterns.behavioral.catalog import main as catalog_main
-from patterns.behavioral.catalog import OUTPUT as catalog_output
-from patterns.behavioral.chaining_method import main as chaining_method_main
-from patterns.behavioral.chaining_method import OUTPUT as chaining_method_output
-from patterns.behavioral.command import main as command_main
-from patterns.behavioral.command import OUTPUT as command_output
-from patterns.behavioral.iterator import main as iterator_main
-from patterns.behavioral.iterator import OUTPUT as iterator_output
-from patterns.behavioral.mediator import main as mediator_main
-from patterns.behavioral.mediator import OUTPUT as mediator_output
-from patterns.behavioral.observer import main as observer_main
-from patterns.behavioral.observer import OUTPUT as observer_output
-from patterns.behavioral.publish_subscribe import main as publish_subscribe_main
-from patterns.behavioral.publish_subscribe import OUTPUT as publish_subscribe_output
-from patterns.behavioral.specification import main as specification_main
-from patterns.behavioral.specification import OUTPUT as specification_output
-from patterns.behavioral.state import main as state_main
-from patterns.behavioral.state import OUTPUT as state_output
-from patterns.behavioral.strategy import main as strategy_main
-from patterns.behavioral.strategy import OUTPUT as strategy_output
-from patterns.behavioral.visitor import main as visitor_main
-from patterns.behavioral.visitor import OUTPUT as visitor_output
+MODULES = [
+    "patterns.behavioral.catalog",
+    "patterns.behavioral.chain_of_responsibility",
+    "patterns.behavioral.chaining_method",
+    "patterns.behavioral.command",
+    "patterns.behavioral.iterator",
+    "patterns.behavioral.mediator",
+    "patterns.behavioral.memento",
+    "patterns.behavioral.observer",
+    "patterns.behavioral.publish_subscribe",
+    "patterns.behavioral.registry",
+    "patterns.behavioral.specification",
+    "patterns.behavioral.state",
+    "patterns.behavioral.strategy",
+    "patterns.behavioral.template",
+    "patterns.behavioral.visitor",
+    "patterns.creational.abstract_factory",
+    "patterns.creational.borg",
+    "patterns.creational.builder",
+    "patterns.creational.factory_method",
+    "patterns.creational.lazy_evaluation",
+    "patterns.creational.pool",
+    "patterns.creational.prototype",
+    "patterns.structural.3-tier",
+    "patterns.structural.adapter",
+    "patterns.structural.bridge",
+    "patterns.structural.composite",
+    "patterns.structural.decorator",
+    "patterns.structural.facade",
+    "patterns.structural.flyweight",
+    "patterns.structural.front_controller",
+    "patterns.structural.mvc",
+    "patterns.structural.proxy",
+    "patterns.other.blackboard",
+    "patterns.other.graph_search",
+]
 
 
-@pytest.mark.parametrize("main,output", [
-    (catalog_main, catalog_output),
-    (chaining_method_main, chaining_method_output),
-    (command_main, command_output),
-    (iterator_main, iterator_output),
-    (mediator_main, mediator_output),
-    (observer_main, observer_output),
-    (publish_subscribe_main, publish_subscribe_output),
-    (specification_main, specification_output),
-    (state_main, state_output),
-    (strategy_main, strategy_output),
-    (visitor_main, visitor_output),
-])
-def test_output(main, output):
+@pytest.mark.parametrize("module_name", MODULES)
+def test_output(module_name):
+    module = importlib.import_module(module_name)
     f = io.StringIO()
     with redirect_stdout(f):
-        main()
+        module.main()
 
     real_output = f.getvalue().strip()
-    expected_output = output.strip()
+    expected_output = module.OUTPUT.strip()
     assert real_output == expected_output

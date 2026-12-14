@@ -20,6 +20,10 @@ https://github.com/pallets/werkzeug/blob/5a2bf35441006d832ab1ed5a31963cbc366c99a
 
 *TL;DR80
 Delays the eval of an expr until its value is needed and avoids repeated evals.
+
+*Examples in Python ecosystem:
+- functools.cached_property: https://docs.python.org/3/library/functools.html#functools.cached_property
+- Django's cached_property and lazy objects: https://docs.djangoproject.com/en/stable/ref/utils/
 """
 
 import functools
@@ -85,14 +89,16 @@ def main():
 if __name__ == '__main__':
     main()
 
-### OUTPUT ###
-# Name: Jhon    Occupation: Coder
-# Before we access `relatives`:
-# {'call_count2': 0, 'name': 'Jhon', 'occupation': 'Coder'}
-# Jhon's relatives: Many relatives.
-# After we've accessed `relatives`:
-# {'relatives': 'Many relatives.', 'call_count2': 0, 'name': 'Jhon', 'occupation': 'Coder'}
-# Father and mother
-# {'_lazy__parents': 'Father and mother', 'relatives': 'Many relatives.', 'call_count2': 1, 'name': 'Jhon', 'occupation': 'Coder'}  # noqa flake8
-# Father and mother
-# 1
+
+OUTPUT = """
+Name: Jhon    Occupation: Coder
+Before we access `relatives`:
+{'name': 'Jhon', 'occupation': 'Coder', 'call_count2': 0}
+Jhon's relatives: Many relatives.
+After we've accessed `relatives`:
+{'name': 'Jhon', 'occupation': 'Coder', 'call_count2': 0, 'relatives': 'Many relatives.'}
+Father and mother
+{'name': 'Jhon', 'occupation': 'Coder', 'call_count2': 1, 'relatives': 'Many relatives.', '_lazy__parents': 'Father and mother'}
+Father and mother
+1
+"""  # noqa

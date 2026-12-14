@@ -29,6 +29,10 @@ http://python-3-patterns-idioms-test.readthedocs.io/en/latest/ChangeInterface.ht
 
 *TL;DR80
 Allows the interface of an existing class to be used as another interface.
+
+*Examples in Python ecosystem:
+- sqlite3 adapters and converters: https://docs.python.org/3/library/sqlite3.html#sqlite3-adapter
+- os.fspath adapts path-like objects to str/bytes: https://docs.python.org/3/library/os.html#os.fspath
 """
 
 
@@ -87,36 +91,28 @@ class Adapter(object):
 
 
 def main():
-    """
-    >>> objects = []
-    >>> dog = Dog()
-    >>> print(dog.__dict__)
-    {'name': 'Dog'}
+    objects = []
+    dog = Dog()
+    objects.append(Adapter(dog, make_noise=dog.bark))
 
-    >>> objects.append(Adapter(dog, make_noise=dog.bark))
+    cat = Cat()
+    objects.append(Adapter(cat, make_noise=cat.meow))
+    human = Human()
+    objects.append(Adapter(human, make_noise=human.speak))
+    car = Car()
+    objects.append(Adapter(car, make_noise=lambda: car.make_noise(3)))
 
-    >>> objects[0].__dict__['obj'], objects[0].__dict__['make_noise']
-    (<...Dog object at 0x...>, <bound method Dog.bark of <...Dog object at 0x...>>)
-
-    >>> print(objects[0].original_dict())
-    {'name': 'Dog'}
-
-    >>> cat = Cat()
-    >>> objects.append(Adapter(cat, make_noise=cat.meow))
-    >>> human = Human()
-    >>> objects.append(Adapter(human, make_noise=human.speak))
-    >>> car = Car()
-    >>> objects.append(Adapter(car, make_noise=lambda: car.make_noise(3)))
-
-    >>> for obj in objects:
-    ...    print("A {0} goes {1}".format(obj.name, obj.make_noise()))
-    A Dog goes woof!
-    A Cat goes meow!
-    A Human goes 'hello'
-    A Car goes vroom!!!
-    """
+    for obj in objects:
+        print("A {0} goes {1}".format(obj.name, obj.make_noise()))
 
 
 if __name__ == "__main__":
-    import doctest
-    doctest.testmod(optionflags=doctest.ELLIPSIS)
+    main()
+
+
+OUTPUT = """
+A Dog goes woof!
+A Cat goes meow!
+A Human goes 'hello'
+A Car goes vroom!!!
+"""  # noqa

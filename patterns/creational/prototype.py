@@ -22,6 +22,9 @@ copies of the prototype: 'default', 'objecta' and 'objectb'.
 
 *TL;DR80
 Creates new object instances by cloning prototype.
+
+*Examples in Python ecosystem:
+- Python's copy module (__copy__ / __deepcopy__ hooks): https://docs.python.org/3/library/copy.html
 """
 
 
@@ -70,5 +73,7 @@ def main():
 if __name__ == '__main__':
     main()
 
-### OUTPUT ###
-# [{'objectb': 'b-value'}, {'default': 'default'}, {'objecta': 'a-value'}]
+
+OUTPUT = """
+[{'objecta': 'a-value'}, {'objectb': 'b-value'}, {'default': 'default'}]
+"""  # noqa

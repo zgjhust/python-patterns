@@ -24,6 +24,9 @@ class TimeDisplay(object):
         current_time_as_html_fragment = "<span class=\"tinyBoldText\">{}</span>".format(current_time)
         return current_time_as_html_fragment
 
+*Examples in Python ecosystem:
+- pytest fixtures: https://docs.pytest.org/en/stable/how-to/fixtures.html
+- dependency-injector library: https://github.com/ets-labs/python-dependency-injector
 """
 
 import datetime

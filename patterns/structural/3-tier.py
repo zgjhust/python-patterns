@@ -4,6 +4,9 @@
 """
 *TL;DR80
 Separates presentation, application processing, and data management functions.
+
+*Examples in Python ecosystem:
+- Django's model/view/template separation: https://docs.djangoproject.com/en/stable/intro/overview/
 """
 
 
@@ -70,21 +73,23 @@ def main():
 if __name__ == '__main__':
     main()
 
-### OUTPUT ###
-# PRODUCT LIST:
-# (Fetching from Data Store)
-# cheese
-# eggs
-# milk
-#
-# (Fetching from Data Store)
-# PRODUCT INFORMATION:
-# Name: Cheese, Price: 2.00, Quantity: 10
-# (Fetching from Data Store)
-# PRODUCT INFORMATION:
-# Name: Eggs, Price: 0.20, Quantity: 100
-# (Fetching from Data Store)
-# PRODUCT INFORMATION:
-# Name: Milk, Price: 1.50, Quantity: 10
-# (Fetching from Data Store)
-# That product "arepas" does not exist in the records
+
+OUTPUT = """
+PRODUCT LIST:
+(Fetching from Data Store)
+milk
+eggs
+cheese
+
+(Fetching from Data Store)
+PRODUCT INFORMATION:
+Name: Cheese, Price: 2.00, Quantity: 10
+(Fetching from Data Store)
+PRODUCT INFORMATION:
+Name: Eggs, Price: 0.20, Quantity: 100
+(Fetching from Data Store)
+PRODUCT INFORMATION:
+Name: Milk, Price: 1.50, Quantity: 10
+(Fetching from Data Store)
+That product "arepas" does not exist in the records
+"""  # noqa

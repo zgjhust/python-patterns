@@ -7,6 +7,9 @@ http://en.wikibooks.org/wiki/Computer_Science_Design_Patterns/Bridge_Pattern#Pyt
 
 *TL;DR80
 Decouples an abstraction from its implementation.
+
+*Examples in Python ecosystem:
+- SQLAlchemy dialects decouple the SQL abstraction from database implementations: https://docs.sqlalchemy.org/en/20/dialects/
 """
 
 
@@ -50,6 +53,8 @@ def main():
 if __name__ == '__main__':
     main()
 
-### OUTPUT ###
-# API1.circle at 1:2 radius 7.5
-# API2.circle at 5:7 radius 27.5
+
+OUTPUT = """
+API1.circle at 1:2 radius 7.5
+API2.circle at 5:7 radius 27.5
+"""  # noqa

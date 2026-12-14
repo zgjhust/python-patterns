@@ -93,7 +93,10 @@ class Professor(AbstractExpert):
         self.blackboard.common_state['progress'] += random.randint(10, 100)
 
 
-if __name__ == '__main__':
+def main():
+    # Seed the RNG so the example output is reproducible
+    random.seed(0)
+
     blackboard = Blackboard()
 
     blackboard.add_expert(Student(blackboard))
@@ -107,16 +110,23 @@ if __name__ == '__main__':
 
     pprint(contributions)
 
-### OUTPUT ###
-# ['Student',
-#  'Student',
-#  'Scientist',
-#  'Student',
-#  'Scientist',
-#  'Student',
-#  'Scientist',
-#  'Student',
-#  'Scientist',
-#  'Student',
-#  'Scientist',
-#  'Professor']
+
+if __name__ == '__main__':
+    main()
+
+
+OUTPUT = """
+['Student',
+ 'Scientist',
+ 'Student',
+ 'Student',
+ 'Student',
+ 'Student',
+ 'Scientist',
+ 'Student',
+ 'Student',
+ 'Scientist',
+ 'Student',
+ 'Scientist',
+ 'Professor']
+"""  # noqa

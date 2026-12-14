@@ -7,6 +7,9 @@ Author: https://github.com/IuryAlves
 
 *TL;DR80
 Allows object composition to achieve the same code reuse as inheritance.
+
+*Examples in Python ecosystem:
+- wrapt ObjectProxy for transparent object delegation: https://github.com/GrahamDumpleton/wrapt
 """
 
 

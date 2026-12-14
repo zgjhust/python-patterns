@@ -56,7 +56,7 @@ class YourBorg(Borg):
     pass
 
 
-if __name__ == '__main__':
+def main():
     rm1 = Borg()
     rm2 = Borg()
 
@@ -71,8 +71,7 @@ if __name__ == '__main__':
     print('rm1: {0}'.format(rm1))
     print('rm2: {0}'.format(rm2))
 
-    print('rm1 id: {0}'.format(id(rm1)))
-    print('rm2 id: {0}'.format(id(rm2)))
+    print('rm1 is rm2: {0}'.format(rm1 is rm2))
 
     rm3 = YourBorg()
 
@@ -80,13 +79,18 @@ if __name__ == '__main__':
     print('rm2: {0}'.format(rm2))
     print('rm3: {0}'.format(rm3))
 
-### OUTPUT ###
-# rm1: Running
-# rm2: Running
-# rm1: Zombie
-# rm2: Zombie
-# rm1 id: 140732837899224
-# rm2 id: 140732837899296
-# rm1: Init
-# rm2: Init
-# rm3: Init
+
+if __name__ == '__main__':
+    main()
+
+
+OUTPUT = """
+rm1: Running
+rm2: Running
+rm1: Zombie
+rm2: Zombie
+rm1 is rm2: False
+rm1: Init
+rm2: Init
+rm3: Init
+"""  # noqa

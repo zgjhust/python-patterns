@@ -65,4 +65,4 @@ renaming foo.txt to bar.txt
 renaming bar.txt to baz.txt
 renaming baz.txt to bar.txt
 renaming bar.txt to foo.txt
-"""
+"""  # noqa

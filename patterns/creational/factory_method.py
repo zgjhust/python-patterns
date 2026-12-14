@@ -30,6 +30,9 @@ https://sourcemaking.com/design_patterns/factory_method
 
 *TL;DR80
 Creates objects without having to specify the exact class.
+
+*Examples in Python ecosystem:
+- Django form fields and widgets: https://docs.djangoproject.com/en/stable/ref/forms/fields/
 """
 
 
@@ -59,15 +62,21 @@ def get_localizer(language="English"):
     return languages[language]()
 
 
-if __name__ == '__main__':
+def main():
     # Create our localizers
     e, g = get_localizer(language="English"), get_localizer(language="Greek")
     # Localize some text
     for msgid in "dog parrot cat bear".split():
         print(e.get(msgid), g.get(msgid))
 
-### OUTPUT ###
-# dog σκύλος
-# parrot parrot
-# cat γάτα
-# bear bear
+
+if __name__ == '__main__':
+    main()
+
+
+OUTPUT = """
+dog σκύλος
+parrot parrot
+cat γάτα
+bear bear
+"""  # noqa

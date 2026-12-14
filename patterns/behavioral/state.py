@@ -9,6 +9,10 @@ http://ginstrom.com/scribbles/2007/10/08/design-patterns-python-style/
 *TL;DR80
 Implements state as a derived class of the state pattern interface.
 Implements state transitions by invoking methods from the pattern's superclass.
+
+*Examples in Python ecosystem:
+- transitions: https://github.com/pytransitions/transitions
+- python-statemachine: https://github.com/fgmacedo/python-statemachine
 """
 
 
@@ -90,4 +94,4 @@ Scanning... Station is 89.1 FM
 Switching to AM
 Scanning... Station is 1250 AM
 Scanning... Station is 1380 AM
-"""
+"""  # noqa

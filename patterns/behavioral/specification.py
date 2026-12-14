@@ -6,6 +6,9 @@
 
 *TL;DR80
 Provides recombination business logic by chaining together using boolean logic.
+
+*Examples in Python ecosystem:
+- Django Q objects for complex lookups: https://docs.djangoproject.com/en/stable/topics/db/queries/#complex-lookups-with-q-objects
 """
 
 from abc import abstractmethod
@@ -112,4 +115,4 @@ Specification
 False
 True
 False
-"""
+"""  # noqa

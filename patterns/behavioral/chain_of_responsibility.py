@@ -19,6 +19,10 @@ in several directions, forming a `tree of responsibility`.
 
 *TL;DR80
 Allow a request to pass down a chain of receivers until it is handled.
+
+*Examples in Python ecosystem:
+- Django middleware chain: https://docs.djangoproject.com/en/stable/topics/http/middleware/
+- logging handlers propagation: https://docs.python.org/3/howto/logging.html#logging-flow
 """
 
 import abc
@@ -91,28 +95,30 @@ class FallbackHandler(Handler):
 
 
 def main():
-    """
-    >>> h0 = ConcreteHandler0()
-    >>> h1 = ConcreteHandler1()
-    >>> h2 = ConcreteHandler2(FallbackHandler())
-    >>> h0.successor = h1
-    >>> h1.successor = h2
+    h0 = ConcreteHandler0()
+    h1 = ConcreteHandler1()
+    h2 = ConcreteHandler2(FallbackHandler())
 
-    >>> requests = [2, 5, 14, 22, 18, 3, 35, 27, 20]
-    >>> for request in requests:
-    ...     h0.handle(request)
-    request 2 handled in handler 0
-    request 5 handled in handler 0
-    request 14 handled in handler 1
-    request 22 handled in handler 2
-    request 18 handled in handler 1
-    request 3 handled in handler 0
-    end of chain, no handler for 35
-    request 27 handled in handler 2
-    request 20 handled in handler 2
-    """
+    h0.successor = h1
+    h1.successor = h2
+
+    requests = [2, 5, 14, 22, 18, 3, 35, 27, 20]
+    for request in requests:
+        h0.handle(request)
 
 
 if __name__ == "__main__":
-    import doctest
-    doctest.testmod(optionflags=doctest.ELLIPSIS)
+    main()
+
+
+OUTPUT = """
+request 2 handled in handler 0
+request 5 handled in handler 0
+request 14 handled in handler 1
+request 22 handled in handler 2
+request 18 handled in handler 1
+request 3 handled in handler 0
+end of chain, no handler for 35
+request 27 handled in handler 2
+request 20 handled in handler 2
+"""  # noqa

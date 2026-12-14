@@ -6,6 +6,10 @@
 
 *TL;DR80
 Provides a centralized entry point that controls and manages request handling.
+
+*Examples in Python ecosystem:
+- Django's URL dispatcher: https://docs.djangoproject.com/en/stable/topics/http/urls/
+- Flask's routing and request dispatching: https://flask.palletsprojects.com/en/stable/quickstart/
 """
 
 
@@ -61,7 +65,7 @@ class Request(object):
             self.type = self.tablet_type
 
 
-if __name__ == '__main__':
+def main():
     front_controller = RequestController()
     front_controller.dispatch_request(Request('mobile'))
     front_controller.dispatch_request(Request('tablet'))
@@ -70,8 +74,13 @@ if __name__ == '__main__':
     front_controller.dispatch_request('mobile')
 
 
-### OUTPUT ###
-# Displaying mobile index page
-# Displaying tablet index page
-# cant dispatch the request
-# request must be a Request object
+if __name__ == '__main__':
+    main()
+
+
+OUTPUT = """
+Displaying mobile index page
+Displaying tablet index page
+cant dispatch the request
+request must be a Request object
+"""  # noqa

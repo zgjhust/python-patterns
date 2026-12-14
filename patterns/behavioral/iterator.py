@@ -7,6 +7,10 @@ Implementation of the iterator pattern with a generator
 
 *TL;DR80
 Traverses a container and accesses the container's elements.
+
+*Examples in Python ecosystem:
+- Python's iterator protocol and generators: https://docs.python.org/3/library/stdtypes.html#iterator-types
+- The itertools module: https://docs.python.org/3/library/itertools.html
 """
 
 

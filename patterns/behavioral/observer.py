@@ -110,4 +110,4 @@ Setting Data 1 = 10
 DecimalViewer: Subject Data 1 has data 10
 Setting Data 2 = 15
 DecimalViewer: Subject Data 2 has data 15
-"""
+"""  # noqa

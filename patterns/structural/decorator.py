@@ -25,6 +25,10 @@ https://sourcemaking.com/design_patterns/decorator
 
 *TL;DR80
 Adds behaviour to object without affecting its class.
+
+*Examples in Python ecosystem:
+- Python function decorators (a related, language-level mechanism): https://docs.python.org/3/glossary.html#term-decorator
+- functools.wraps for well-behaved wrapper decorators: https://docs.python.org/3/library/functools.html#functools.wraps
 """
 
 
@@ -58,12 +62,18 @@ class ItalicWrapper(TextTag):
         return "<i>{}</i>".format(self._wrapped.render())
 
 
-if __name__ == '__main__':
+def main():
     simple_hello = TextTag("hello, world!")
     special_hello = ItalicWrapper(BoldWrapper(simple_hello))
     print("before:", simple_hello.render())
     print("after:", special_hello.render())
 
-### OUTPUT ###
-# before: hello, world!
-# after: <i><b>hello, world!</b></i>
+
+if __name__ == '__main__':
+    main()
+
+
+OUTPUT = """
+before: hello, world!
+after: <i><b>hello, world!</b></i>
+"""  # noqa
