@@ -22,6 +22,10 @@ http://codesnipers.com/?q=python-flyweights
 
 *TL;DR80
 Minimizes memory usage by sharing data with other similar objects.
+
+*Examples in Python ecosystem:
+- sys.intern for sharing string objects: https://docs.python.org/3/library/sys.html#sys.intern
+- re's cache of compiled patterns: https://docs.python.org/3/library/re.html#re.compile
 """
 
 import weakref
@@ -93,13 +97,13 @@ class Card2(metaclass=FlyweightMeta):
         pass
 
 
-if __name__ == '__main__':
+def main():
     # comment __new__ and uncomment __init__ to see the difference
     c1 = Card('9', 'h')
     c2 = Card('9', 'h')
     print(c1, c2)
     print(c1 == c2, c1 is c2)
-    print(id(c1), id(c2))
+    print('same id:', id(c1) == id(c2))
 
     c1.temp = None
     c3 = Card('9', 'h')
@@ -127,9 +131,15 @@ if __name__ == '__main__':
     del cm3
     assert len(instances_pool) == 0
 
-### OUTPUT ###
-# (<Card: 9h>, <Card: 9h>)
-# (True, True)
-# (31903856, 31903856)
-# True
-# False
+
+if __name__ == '__main__':
+    main()
+
+
+OUTPUT = """
+<Card: 9h> <Card: 9h>
+True True
+same id: True
+True
+False
+"""  # noqa

@@ -29,6 +29,10 @@ http://python-3-patterns-idioms-test.readthedocs.io/en/latest/ChangeInterface.ht
 
 *TL;DR80
 Provides a simpler unified interface to a complex system.
+
+*Examples in Python ecosystem:
+- requests provides a simplified API over HTTP/urllib3: https://requests.readthedocs.io/
+- urllib.request.urlopen hides the underlying connection handling: https://docs.python.org/3/library/urllib.request.html#urllib.request.urlopen
 """
 
 
@@ -80,16 +84,17 @@ class ComputerFacade(object):
 
 
 def main():
-    """
-    >>> computer_facade = ComputerFacade()
-    >>> computer_facade.start()
-    Freezing processor.
-    Loading from 0x00 data: 'Some data from sector 100 with size 1024'.
-    Jumping to: 0x00
-    Executing.
-    """
+    computer_facade = ComputerFacade()
+    computer_facade.start()
 
 
 if __name__ == "__main__":
-    import doctest
-    doctest.testmod(optionflags=doctest.ELLIPSIS)
+    main()
+
+
+OUTPUT = """
+Freezing processor.
+Loading from 0x00 data: 'Some data from sector 100 with size 1024'.
+Jumping to: 0x00
+Executing.
+"""  # noqa

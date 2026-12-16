@@ -1,6 +1,28 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
+"""
+Registry pattern: keep track of all subclasses of a given class.
+
+A metaclass records every class derived from ``BaseRegisteredClass`` in a
+registry dictionary keyed by the class name, so implementations can be looked
+up by name later without importing them eagerly.
+
+*Where is the pattern used practically?
+Class and plugin registries (see "Examples in Python ecosystem").
+
+*References:
+https://docs.python.org/3/reference/datamodel.html#metaclasses
+https://docs.python.org/3/reference/datamodel.html#object.__init_subclass__
+
+*TL;DR80
+Keeps track of all subclasses of a given class.
+
+*Examples in Python ecosystem:
+- Django's application registry: https://docs.djangoproject.com/en/stable/ref/applications/
+- SQLAlchemy's declarative class registry: https://docs.sqlalchemy.org/en/20/orm/mapping_api.html
+"""
+
 
 class RegistryHolder(type):
 
@@ -29,21 +51,27 @@ class BaseRegisteredClass(metaclass=RegistryHolder):
 
 
 def main():
-    """
-    Before subclassing
-    >>> sorted(RegistryHolder.REGISTRY)
-    ['BaseRegisteredClass']
+    # Allow the demo to be run more than once in the same process.
+    RegistryHolder.REGISTRY.pop('ClassRegistree', None)
 
-    >>> class ClassRegistree(BaseRegisteredClass):
-    ...    def __init__(self, *args, **kwargs):
-    ...        pass
+    print('Before subclassing:')
+    print(sorted(RegistryHolder.REGISTRY))
 
-    After subclassing
-    >>> sorted(RegistryHolder.REGISTRY)
-    ['BaseRegisteredClass', 'ClassRegistree']
-    """
+    class ClassRegistree(BaseRegisteredClass):
+        def __init__(self, *args, **kwargs):
+            pass
+
+    print('After subclassing:')
+    print(sorted(RegistryHolder.REGISTRY))
 
 
 if __name__ == "__main__":
-    import doctest
-    doctest.testmod(optionflags=doctest.ELLIPSIS)
+    main()
+
+
+OUTPUT = """
+Before subclassing:
+['BaseRegisteredClass']
+After subclassing:
+['BaseRegisteredClass', 'ClassRegistree']
+"""  # noqa

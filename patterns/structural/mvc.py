@@ -4,6 +4,10 @@
 """
 *TL;DR80
 Separates data in GUIs from the ways it is presented, and accepted.
+
+*Examples in Python ecosystem:
+- Django (Model-View-Template variant of MVC): https://docs.djangoproject.com/en/stable/faq/general/
+- Flask with Jinja2 templates: https://flask.palletsprojects.com/en/stable/quickstart/
 """
 
 
@@ -105,8 +109,7 @@ class Controller(object):
             self.view.show_item_information(item_type, item_name, item_info)
 
 
-if __name__ == '__main__':
-
+def main():
     model = ProductModel()
     view = ConsoleView()
     controller = Controller(model, view)
@@ -117,19 +120,24 @@ if __name__ == '__main__':
     controller.show_item_information('arepas')
 
 
-### OUTPUT ###
-# PRODUCT LIST:
-# cheese
-# eggs
-# milk
-#
-# PRODUCT INFORMATION:
-# Name: Cheese, Price: 2.00, Quantity: 10
-#
-# PRODUCT INFORMATION:
-# Name: Eggs, Price: 0.20, Quantity: 100
-#
-# PRODUCT INFORMATION:
-# Name: Milk, Price: 1.50, Quantity: 10
-#
-# That product "arepas" does not exist in the records
+if __name__ == '__main__':
+    main()
+
+
+OUTPUT = """
+PRODUCT LIST:
+milk
+eggs
+cheese
+
+PRODUCT INFORMATION:
+Name: cheese, Price: 2.00, Quantity: 10
+
+PRODUCT INFORMATION:
+Name: eggs, Price: 0.20, Quantity: 100
+
+PRODUCT INFORMATION:
+Name: milk, Price: 1.50, Quantity: 10
+
+That product "arepas" does not exist in the records
+"""  # noqa

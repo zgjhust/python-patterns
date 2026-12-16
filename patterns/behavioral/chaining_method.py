@@ -1,6 +1,24 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
+"""
+Chaining method (fluent interface) pattern.
+
+Methods return an object that supports the next call, so a sequence of
+operations can be expressed as one chained expression.
+
+*References:
+https://en.wikipedia.org/wiki/Method_chaining
+https://martinfowler.com/bliki/FluentInterface.html
+
+*TL;DR80
+Continues calling methods by returning the next object to call.
+
+*Examples in Python ecosystem:
+- Django QuerySets: https://docs.djangoproject.com/en/stable/ref/models/querysets/
+- pandas method chaining: https://pandas.pydata.org/docs/user_guide/cookbook.html
+"""
+
 
 class Person(object):
     def __init__(self, name, action):
@@ -36,4 +54,4 @@ if __name__ == '__main__':
 
 OUTPUT = """
 Jack move 5m then stop
-"""
+"""  # noqa

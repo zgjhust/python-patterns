@@ -27,6 +27,9 @@ https://infinitescript.com/2014/10/the-23-gang-of-three-design-patterns/
 
 *TL;DR80
 Describes a group of objects that is treated as a single instance.
+
+*Examples in Python ecosystem:
+- xml.etree.ElementTree Element trees: https://docs.python.org/3/library/xml.etree.elementtree.html
 """
 
 
@@ -58,7 +61,7 @@ class Ellipse(Graphic):
         print("Ellipse: {}".format(self.name))
 
 
-if __name__ == '__main__':
+def main():
     ellipse1 = Ellipse("1")
     ellipse2 = Ellipse("2")
     ellipse3 = Ellipse("3")
@@ -79,8 +82,14 @@ if __name__ == '__main__':
 
     graphic.render()
 
-### OUTPUT ###
-# Ellipse: 1
-# Ellipse: 2
-# Ellipse: 3
-# Ellipse: 4
+
+if __name__ == '__main__':
+    main()
+
+
+OUTPUT = """
+Ellipse: 1
+Ellipse: 2
+Ellipse: 3
+Ellipse: 4
+"""  # noqa

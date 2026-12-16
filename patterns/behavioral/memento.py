@@ -82,59 +82,54 @@ class NumObj(object):
 
 
 def main():
-    """
-    >>> num_obj = NumObj(-1)
-    >>> print(num_obj)
-    <NumObj: -1>
+    num_obj = NumObj(-1)
+    print(num_obj)
 
-    >>> a_transaction = Transaction(True, num_obj)
+    a_transaction = Transaction(True, num_obj)
 
-    >>> try:
-    ...    for i in range(3):
-    ...        num_obj.increment()
-    ...        print(num_obj)
-    ...    a_transaction.commit()
-    ...    print('-- committed')
-    ...    for i in range(3):
-    ...        num_obj.increment()
-    ...        print(num_obj)
-    ...    num_obj.value += 'x'  # will fail
-    ...    print(num_obj)
-    ... except Exception:
-    ...    a_transaction.rollback()
-    ...    print('-- rolled back')
-    <NumObj: 0>
-    <NumObj: 1>
-    <NumObj: 2>
-    -- committed
-    <NumObj: 3>
-    <NumObj: 4>
-    <NumObj: 5>
-    -- rolled back
+    try:
+        for i in range(3):
+            num_obj.increment()
+            print(num_obj)
+        a_transaction.commit()
+        print('-- committed')
+        for i in range(3):
+            num_obj.increment()
+            print(num_obj)
+        num_obj.value += 'x'  # will fail
+        print(num_obj)
+    except Exception:
+        a_transaction.rollback()
+        print('-- rolled back')
 
-    >>> print(num_obj)
-    <NumObj: 2>
+    print(num_obj)
 
-    >>> print('-- now doing stuff ...')
-    -- now doing stuff ...
+    print('-- now doing stuff ...')
 
-    >>> try:
-    ...    num_obj.do_stuff()
-    ... except Exception:
-    ...    print('-> doing stuff failed!')
-    ...    import sys
-    ...    import traceback
-    ...    traceback.print_exc(file=sys.stdout)
-    -> doing stuff failed!
-    Traceback (most recent call last):
-    ...
-    TypeError: ...str...int...
+    try:
+        num_obj.do_stuff()
+    except Exception:
+        print('-> doing stuff failed!')
 
-    >>> print(num_obj)
-    <NumObj: 2>
-    """
+    print(num_obj)
 
 
 if __name__ == "__main__":
-    import doctest
-    doctest.testmod(optionflags=doctest.ELLIPSIS)
+    main()
+
+
+OUTPUT = """
+<NumObj: -1>
+<NumObj: 0>
+<NumObj: 1>
+<NumObj: 2>
+-- committed
+<NumObj: 3>
+<NumObj: 4>
+<NumObj: 5>
+-- rolled back
+<NumObj: 2>
+-- now doing stuff ...
+-> doing stuff failed!
+<NumObj: 2>
+"""  # noqa

@@ -174,4 +174,4 @@ executed method 2!
 Value x1
 Value x2
 executed method 1!
-"""
+"""  # noqa

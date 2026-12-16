@@ -8,6 +8,9 @@ Strategy lets the algorithm vary independently from clients that use it.
 
 *TL;DR80
 Enables selecting an algorithm at runtime.
+
+*Examples in Python ecosystem:
+- Key functions passed to sorted(), min() and max(): https://docs.python.org/3/howto/sorting.html#key-functions
 """
 
 
@@ -53,4 +56,4 @@ OUTPUT = """
 <Price: 100, price after discount: 100>
 <Price: 100, price after discount: 90.0>
 <Price: 1000, price after discount: 730.0>
-"""
+"""  # noqa

@@ -6,6 +6,9 @@ in Python
 
 - single source 'message type' for state transition changes
 - message type considered, messages (comment) not considered to avoid complexity
+
+*Examples in Python ecosystem:
+- pytransitions HierarchicalMachine: https://github.com/pytransitions/transitions
 """
 
 

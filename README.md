@@ -90,8 +90,9 @@ Contributing
 When an implementation is added or modified, please review the following guidelines:
 
 ##### Output
-All files with example patterns have `### OUTPUT ###` section at the bottom 
-(migration to OUTPUT = """...""" is in progress).
+All example scripts that print a demo run it from a `main()` function and record the
+expected result in an `OUTPUT = """..."""` section at the bottom. `tests/test_outputs.py`
+verifies every module's `main()` against its `OUTPUT` section.
 
 Run `append_output.sh` (e.g. `./append_output.sh borg.py`) to generate/update it.
 

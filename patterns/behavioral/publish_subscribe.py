@@ -4,6 +4,12 @@
 Reference:
 http://www.slideshare.net/ishraqabd/publish-subscribe-model-overview-13368808
 Author: https://github.com/HanWenfang
+
+*TL;DR80
+A source syndicates events/data to 0+ registered listeners.
+
+*Examples in Python ecosystem:
+- Blinker signals (used by Flask): https://blinker.readthedocs.io/
 """
 
 
@@ -89,4 +95,4 @@ gee got movie
 jim got cartoon
 jim got cartoon
 gee got movie
-"""
+"""  # noqa

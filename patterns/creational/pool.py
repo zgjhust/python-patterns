@@ -29,6 +29,10 @@ https://sourcemaking.com/design_patterns/object_pool
 
 *TL;DR80
 Stores a set of initialized objects kept ready to use.
+
+*Examples in Python ecosystem:
+- SQLAlchemy connection pooling: https://docs.sqlalchemy.org/en/20/core/pooling.html
+- multiprocessing.pool: https://docs.python.org/3/library/multiprocessing.html#module-multiprocessing.pool
 """
 
 import queue
@@ -78,8 +82,10 @@ def main():
 if __name__ == '__main__':
     main()
 
-### OUTPUT ###
-# Inside with: yam
-# Outside with: yam
-# Inside func: sam
-# Outside func: sam
+
+OUTPUT = """
+Inside with: yam
+Outside with: yam
+Inside func: sam
+Outside func: sam
+"""  # noqa

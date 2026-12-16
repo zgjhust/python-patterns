@@ -4,6 +4,10 @@
 """
 *TL;DR80
 Provides an interface to resource that is expensive to duplicate.
+
+*Examples in Python ecosystem:
+- weakref.proxy: https://docs.python.org/3/library/weakref.html#weakref.proxy
+- multiprocessing manager proxies: https://docs.python.org/3/library/multiprocessing.html#proxy-objects
 """
 
 import time
@@ -37,7 +41,7 @@ class NoTalkProxy(Proxy):
         print("This Sales Manager will not talk to you", "whether he/she is busy or not")
 
 
-if __name__ == '__main__':
+def main():
     p = Proxy()
     p.talk()
     p.busy = 'Yes'
@@ -47,12 +51,18 @@ if __name__ == '__main__':
     p.busy = 'Yes'
     p.talk()
 
-### OUTPUT ###
-# Proxy checking for Sales Manager availability
-# Sales Manager ready to talk
-# Proxy checking for Sales Manager availability
-# Sales Manager is busy
-# Proxy checking for Sales Manager availability
-# This Sales Manager will not talk to you whether he/she is busy or not
-# Proxy checking for Sales Manager availability
-# This Sales Manager will not talk to you whether he/she is busy or not
+
+if __name__ == '__main__':
+    main()
+
+
+OUTPUT = """
+Proxy checking for Sales Manager availability
+Sales Manager ready to talk
+Proxy checking for Sales Manager availability
+Sales Manager is busy
+Proxy checking for Sales Manager availability
+This Sales Manager will not talk to you whether he/she is busy or not
+Proxy checking for Sales Manager availability
+This Sales Manager will not talk to you whether he/she is busy or not
+"""  # noqa

@@ -78,7 +78,9 @@ def random_animal():
 
 
 # Show pets with various factories
-if __name__ == "__main__":
+def main():
+    # Seed the RNG so the example output is reproducible
+    random.seed(0)
 
     # A Shop that sells only cats
     cat_shop = PetShop(Cat)
@@ -91,16 +93,22 @@ if __name__ == "__main__":
         shop.show_pet()
         print("=" * 20)
 
-### OUTPUT ###
-# We have a lovely Cat
-# It says meow
-#
-# We have a lovely Dog
-# It says woof
-# ====================
-# We have a lovely Cat
-# It says meow
-# ====================
-# We have a lovely Cat
-# It says meow
-# ====================
+
+if __name__ == "__main__":
+    main()
+
+
+OUTPUT = """
+We have a lovely Cat
+It says meow
+
+We have a lovely Cat
+It says meow
+====================
+We have a lovely Cat
+It says meow
+====================
+We have a lovely Dog
+It says woof
+====================
+"""  # noqa

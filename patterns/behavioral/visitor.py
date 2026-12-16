@@ -73,4 +73,4 @@ OUTPUT = """
 generic_visit A
 visit_B B
 visit_B C
-"""
+"""  # noqa
